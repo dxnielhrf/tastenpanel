@@ -6,8 +6,8 @@ Ein Druck auf Taste 1, und iPhone, MacBook und Mac Mini sind still. Taste 2 mach
 
 | Taste | Erster Druck | Zweiter Druck |
 |---|---|---|
-| 1 Lock-in | Fokus `Lock-in` auf allen Geräten, iPhone lautlos, ausgewählte Apps gesperrt | alles zurück |
-| 2 Calls | wie Lock-in, dazu am MacBook Outlook, Slack und WhatsApp zu, Teams und Meetily auf | Fokus aus, genau die geschlossenen Programme wieder auf, Teams und Meetily zu, falls das Panel sie geöffnet hat |
+| 1&nbsp;Lock&#8209;in | Fokus `Lock-in` auf allen Geräten, iPhone lautlos, ausgewählte Apps gesperrt | alles zurück |
+| 2&nbsp;Calls | wie Lock-in, dazu am MacBook Outlook, Slack und WhatsApp zu, Teams und Meetily auf | Fokus aus, genau die geschlossenen Programme wieder auf, Teams und Meetily zu, falls das Panel sie geöffnet hat |
 
 Läuft Lock-in, während Calls endet, bleibt der Fokus an. Browser, Claude und Tailscale fasst das Panel nie an. Die Aufnahme in Meetily vor dem zweiten Druck stoppen, sonst wird sie nicht fertiggestellt.
 
