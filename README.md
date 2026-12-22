@@ -1,6 +1,8 @@
+![Pinnwand mit ESP32-Board, Taste 1 für Lock-in, Taste 2 für Calls und einem Buzzer](bilder/titel.svg)
+
 # Tastenpanel
 
-Zwei Tasten an der Pinnwand schalten iPhone, MacBook und Mac Mini um.
+Ein Druck auf Taste 1, und iPhone, MacBook und Mac Mini sind still. Taste 2 macht dasselbe und räumt am MacBook für einen Anruf auf. Der zweite Druck stellt alles zurück.
 
 | Taste | Erster Druck | Zweiter Druck |
 |---|---|---|
@@ -9,22 +11,9 @@ Zwei Tasten an der Pinnwand schalten iPhone, MacBook und Mac Mini um.
 
 Läuft Lock-in, während Calls endet, bleibt der Fokus an. Browser, Claude und Tailscale fasst das Panel nie an. Die Aufnahme in Meetily vor dem zweiten Druck stoppen, sonst wird sie nicht fertiggestellt.
 
-## Töne
-
-| Ton | Bedeutung |
-|---|---|
-| kurzer Klick | Druck erkannt |
-| zwei Töne aufwärts | eingeschaltet |
-| zwei Töne abwärts | ausgeschaltet |
-| ein langer tiefer Ton | Fehler, siehe Fehlersuche |
-
-Bis zum Ergebnis vergehen ein paar Sekunden. Ist der Mini nicht erreichbar, kommt der Fehlerton erst nach bis zu 40 Sekunden. Weitere Drücke werden in dieser Zeit ignoriert.
-
-## So hängt es zusammen
-
-Taste → ESP32 → WLAN → Mac Mini (`service/server.py`, Port 8377) → Fokus per Kurzbefehl, Apple gleicht ihn mit iPhone und MacBook ab. Für Calls schickt der Mini den Auftrag zusätzlich über Tailscale an denselben Dienst auf dem MacBook.
-
 ## Verkabelung
+
+![Verkabelungsplan: Taste 1 an D32 und GND, Taste 2 an D33 und GND, Buzzer über einen Widerstand an D18 und GND](bilder/verkabelung.svg)
 
 Board vorher vom Strom trennen.
 
@@ -37,6 +26,35 @@ Board vorher vom Strom trennen.
 - Bei den Tastern zwei schräg gegenüberliegende Beine nehmen, dann stimmt es in jeder Einbaulage.
 - Widerstände für die Taster sind nicht nötig, der ESP32 bringt sie mit. Ab etwa 50 cm Kabel je Taste 10 kΩ zwischen Signal und 3V3 ergänzen, sonst kann ein Störimpuls als Druck zählen.
 - D25, D26 und D27 sind schon als Taste 3, 4 und 5 vorbereitet.
+- Die Reihenfolge der Pins ist nicht bei jedem Board gleich. Es zählt der Aufdruck auf der Platine.
+
+**Bauteile**
+
+- ESP32-Board mit 30 Pins und USB-C
+- 2 Drucktaster mit vier Beinen
+- 1 passiver Buzzer. Von unten sieht man bei ihm meist die offene grüne Platine, aktive Buzzer sind dort schwarz vergossen
+- 1 Widerstand, 100 bis 220 Ω
+- Steckkabel
+- USB-Netzteil mit Kabel von USB-A auf USB-C, denn manche Boards bekommen über C auf C keinen Strom
+
+## So hängt es zusammen
+
+![Ablauf: Taste, ESP32, über WLAN zum Mac Mini, von dort Fokus an iPhone und MacBook und bei Taste 2 die Programme am MacBook](bilder/ablauf.svg)
+
+Taste → ESP32 → WLAN → Mac Mini (`service/server.py`, Port 8377) → Fokus per Kurzbefehl, Apple gleicht ihn mit iPhone und MacBook ab. Für Calls schickt der Mini den Auftrag zusätzlich über Tailscale an denselben Dienst auf dem MacBook.
+
+## Töne
+
+![Die vier Töne nach Dauer und Tonhöhe: Klick, zwei aufwärts, zwei abwärts, ein langer tiefer](bilder/toene.svg)
+
+| Ton | Bedeutung |
+|---|---|
+| kurzer Klick | Druck erkannt |
+| zwei Töne aufwärts | eingeschaltet |
+| zwei Töne abwärts | ausgeschaltet |
+| ein langer tiefer Ton | Fehler, siehe Fehlersuche |
+
+Bis zum Ergebnis vergehen ein paar Sekunden. Ist der Mini nicht erreichbar, kommt der Fehlerton erst nach bis zu 40 Sekunden. Weitere Drücke werden in dieser Zeit ignoriert.
 
 ## Einrichtung
 
