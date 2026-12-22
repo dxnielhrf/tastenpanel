@@ -1,0 +1,5 @@
+{"bind": "0.0.0.0", "port": 8377, "key": "",
+ "macbook": "TAILSCALE-IP-DES-MACBOOKS:8377",
+ "buttons": {"1": "lockin", "2": "calls"},
+ "modes": {"lockin": {"focus": true}, "calls": {"focus": true, "remote": true}},
+ "focus": {"on": "Lock-in an", "off": "Lock-in aus", "status": "Lock-in Status", "name": "Lock-in"}}

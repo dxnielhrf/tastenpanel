@@ -1,0 +1,83 @@
+substitutions:
+  mini_ip: !secret mini_ip
+
+esphome:
+  name: tastenpanel
+
+esp32:
+  variant: esp32
+  framework:
+    type: esp-idf
+
+logger:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  power_save_mode: none
+
+ota:
+  platform: esphome
+  encryption:
+    key: !secret ota_key
+
+http_request:
+  timeout: 40s  # der Mini braucht bis zu 28 s, der ESP32 darf nie zuerst aufgeben
+  verify_ssl: false
+
+output:
+  - platform: ledc
+    pin: GPIO18
+    id: buzzer
+
+rtttl:
+  output: buzzer
+
+binary_sensor:
+  - <<: &taste
+      platform: gpio
+      filters:
+        - delayed_on: 30ms
+    id: taste1
+    pin: {number: GPIO32, <<: &pin {mode: INPUT_PULLUP, inverted: true}}
+    on_press: {script.execute: {id: press, button: 1}}
+  - <<: *taste
+    id: taste2
+    pin: {number: GPIO33, <<: *pin}
+    on_press: {script.execute: {id: press, button: 2}}
+  - <<: *taste
+    id: taste3
+    pin: {number: GPIO25, <<: *pin}
+    on_press: {script.execute: {id: press, button: 3}}
+  - <<: *taste
+    id: taste4
+    pin: {number: GPIO26, <<: *pin}
+    on_press: {script.execute: {id: press, button: 4}}
+  - <<: *taste
+    id: taste5
+    pin: {number: GPIO27, <<: *pin}
+    on_press: {script.execute: {id: press, button: 5}}
+
+script:
+  - id: press
+    mode: single  # Druck während der Verarbeitung wird verworfen
+    parameters: {button: int}
+    then:
+      - rtttl.play: 'k:d=32,o=6,b=200:c'
+      # sonst hängt der Klickton, solange der Verbindungsaufbau die Hauptschleife blockiert
+      - wait_until:
+          not: rtttl.is_playing
+      - http_request.post:
+          url: !lambda 'return "http://${mini_ip}:8377/press/" + to_string(button);'
+          request_headers: {X-Panel-Key: !secret panel_key}
+          capture_response: true
+          on_response:
+            - lambda: 'ESP_LOGI("press", "Status %d, Antwort %s", response->status_code, body.c_str());'
+            - rtttl.stop
+            - rtttl.play: !lambda |-
+                if (response->status_code == 200 && body == "on") return "an:d=8,o=5,b=180:c,g";
+                if (response->status_code == 200 && body == "off") return "aus:d=8,o=5,b=180:g,c";
+                return "f:d=2,o=4,b=120:c";
+          on_error:
+            - rtttl.stop
+            - rtttl.play: 'f:d=2,o=4,b=120:c'

@@ -1,0 +1,9 @@
+service/config*.json
+!service/config*.example.json
+service/state.json
+state.json
+firmware/secrets.yaml
+__pycache__/
+.esphome/
+.superpowers/
+.DS_Store

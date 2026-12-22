@@ -1,0 +1,3 @@
+{"bind": "TAILSCALE-IP-DES-MACBOOKS", "port": 8377, "key": "",
+ "modes": {"calls": {"quit": ["com.microsoft.Outlook", "com.tinyspeck.slackmacgap", "net.whatsapp.WhatsApp"],
+                     "open": ["com.microsoft.teams2", "com.meetily.ai"]}}}
