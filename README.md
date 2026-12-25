@@ -73,7 +73,7 @@ Bis zum Ergebnis vergehen ein paar Sekunden. Ist der Mini nicht erreichbar, komm
 service/install.sh service/config.mini.json
 ```
 
-4. Dem Mini im Router dauerhaft dieselbe IP-Adresse geben. Sie gehört als `mini_ip` in `firmware/secrets.yaml`.
+4. Den Namen des Mini mit `scutil --get LocalHostName` anzeigen. Er gehört mit der Endung `.local` als `mini_host` in `firmware/secrets.yaml`. Eine feste IP-Adresse ist nicht nötig.
 
 **MacBook**
 
@@ -121,7 +121,7 @@ tail -f ~/Library/Logs/tastenpanel.log
 
 | Zeichen | Ursache |
 |---|---|
-| kein Eintrag im Protokoll | Der ESP32 erreicht den Mini nicht: WLAN, `mini_ip` in `firmware/secrets.yaml` oder die macOS-Firewall des Mini prüfen |
+| kein Eintrag im Protokoll | Der ESP32 erreicht den Mini nicht: WLAN, `mini_host` in `firmware/secrets.yaml` oder die macOS-Firewall des Mini prüfen |
 | `401` | `panel_key` in `firmware/secrets.yaml` und `key` in der Konfiguration sind verschieden |
 | `404` | Die Taste steht nicht unter `buttons` |
 | `timed out`, `Connection refused` oder `No route to host` | MacBook schläft, ist zu oder Tailscale ist aus. Aufwecken und noch einmal drücken |

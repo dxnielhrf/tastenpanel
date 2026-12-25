@@ -1,5 +1,5 @@
 substitutions:
-  mini_ip: !secret mini_ip
+  mini_host: !secret mini_host
 
 esphome:
   name: tastenpanel
@@ -68,7 +68,7 @@ script:
       - wait_until:
           not: rtttl.is_playing
       - http_request.post:
-          url: !lambda 'return "http://${mini_ip}:8377/press/" + to_string(button);'
+          url: !lambda 'return "http://${mini_host}:8377/press/" + to_string(button);'
           request_headers: {X-Panel-Key: !secret panel_key}
           capture_response: true
           on_response:
